@@ -132,6 +132,41 @@ h3 {
   border-color: color-mix(in srgb, var(--border-strong) 55%, transparent);
 }
 
+.dashboard-prism {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 34%, transparent);
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--surface) 88%, transparent), color-mix(in srgb, var(--surface-raised) 72%, transparent)),
+    var(--surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 12%, transparent),
+    0 14px 35px color-mix(in srgb, black 18%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dashboard-prism::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    color-mix(in srgb, #69e0c3 11%, transparent) 0%,
+    transparent 34%,
+    color-mix(in srgb, #8b8cf5 12%, transparent) 67%,
+    color-mix(in srgb, #f3a5d2 8%, transparent) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.dashboard-prism > * {
+  position: relative;
+  z-index: 1;
+}
+
 .btn-3d {
   background: var(--accent-soft);
   border: 1px solid color-mix(in srgb, var(--accent-soft) 85%, var(--text) 15%);

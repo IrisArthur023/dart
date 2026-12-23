@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowRight, CheckCircle2, Clock, FolderKanban, BookOpen, Timer, Users } from 'lucide-react'
+import { CheckCircle2, Clock, FolderKanban, BookOpen, Users } from 'lucide-react'
 import SurgeShell from '../components/SurgeShell'
-import DashboardCalendar from '../components/DashboardCalendar'
+import DashboardVitals from '../components/DashboardVitals'
 import TaskViewCard from '../components/TaskViewCard'
 import { getAccount, getPlanStatus } from '../api/auth'
 import { api } from '../api/endpoints'
@@ -35,8 +35,8 @@ export default function DashboardPage({ route }) {
 
   return (
     <SurgeShell route={route} account={account}>
-      <section className="space-y-6">
-        <div className=" flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl px-5 py-4 sm:px-7">
+      <section className="dashboard-page space-y-6">
+        <div className="dashboard-prism flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl px-5 py-4 sm:px-7">
           <div className="min-w-[190px] flex-1">
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-text)]">
               {isStudent ? 'Student workspace' : 'Workplace workspace'}
@@ -154,56 +154,67 @@ export default function DashboardPage({ route }) {
           </div>
         </div>
 
-        <DashboardCalendar
-          events={data?.calendarEvents || []}
-          projects={projects}
-          issues={issues}
-        />
-
-        <div className="grid gap-5 lg:grid-cols-3">
-          <div className="card-3d rounded-2xl p-5 lg:col-span-2">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-[var(--text)]">Active projects</h2>
-              <a href="#/projects" className="text-xs font-medium text-[var(--accent-text)] no-underline hover:underline">See all</a>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {projects.slice(0, 4).map((project) => {
-                const projIssues = issues.filter((i) => i.projectId === project.id)
-                const done = projIssues.filter((i) => i.status === 'Done').length
-                const pct = projIssues.length ? Math.round((done / projIssues.length) * 100) : 0
-                return (
-                  <a
-                    key={project.id}
-                    href={`#/projects/${encodeURIComponent(project.id)}/board`}
-                    className="rounded-xl border border-[var(--border)]/15 bg-[var(--sidebar)]/75 p-4 no-underline transition hover:border-[var(--border-strong)]/45"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate font-semibold text-[var(--text)]">{project.name}</span>
-                      <span className="shrink-0 rounded-full border border-[var(--border)]/20 bg-[var(--surface)] px-2 py-0.5 text-[10px] text-[var(--muted)]">
-                        {project.status}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 line-clamp-2 text-xs text-[var(--muted)]">{project.description}</p>
-                    <div className="mt-3 flex items-center justify-between text-[11px] text-[var(--muted)]">
-                      <span>{done}/{projIssues.length} tasks done</span>
-                      <span>Due {project.due}</span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--border)]/20">
-                      <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
-                    </div>
-                  </a>
-                )
-              })}
-            </div>
+        <section aria-labelledby="dashboard-vitals-heading" className="space-y-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-text)]">Your day at a glance</p>
+            <h2 id="dashboard-vitals-heading" className="mt-1 text-xl font-semibold text-[var(--text)]">Vitals</h2>
           </div>
-
-          <TaskViewCard
-            issues={issues}
+          <DashboardVitals
             events={data?.calendarEvents || []}
-            isStudent={isStudent}
-            onToggleIssue={handleToggleIssue}
+            projects={projects}
+            issues={issues}
           />
-        </div>
+        </section>
+
+        <section aria-labelledby="dashboard-workspace-heading" className="space-y-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-text)]">Projects and priorities</p>
+            <h2 id="dashboard-workspace-heading" className="mt-1 text-xl font-semibold text-[var(--text)]">Workspace</h2>
+          </div>
+          <div className="grid gap-5 lg:grid-cols-3">
+            <div className="dashboard-prism rounded-2xl p-5 lg:col-span-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-[var(--text)]">Active projects</h3>
+                <a href="#/projects" className="text-xs font-medium text-[var(--accent-text)] no-underline hover:underline">See all</a>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {projects.slice(0, 4).map((project) => {
+                  const projIssues = issues.filter((i) => i.projectId === project.id)
+                  const done = projIssues.filter((i) => i.status === 'Done').length
+                  const pct = projIssues.length ? Math.round((done / projIssues.length) * 100) : 0
+                  return (
+                    <a
+                      key={project.id}
+                      href={`#/projects/${encodeURIComponent(project.id)}/board`}
+                      className="rounded-xl border border-[var(--border)]/15 bg-[var(--surface)]/55 p-4 no-underline transition hover:border-[var(--border-strong)]/45"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="truncate font-semibold text-[var(--text)]">{project.name}</span>
+                        <span className="shrink-0 rounded-full border border-[var(--border)]/20 bg-[var(--surface)] px-2 py-0.5 text-[10px] text-[var(--muted)]">
+                          {project.status}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 line-clamp-2 text-xs text-[var(--muted)]">{project.description}</p>
+                      <div className="mt-3 flex items-center justify-between text-[11px] text-[var(--muted)]">
+                        <span>{done}/{projIssues.length} tasks done</span>
+                        <span>Due {project.due}</span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--border)]/20">
+                        <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
+                      </div>
+                    </a>
+                  )
+                })}
+              </div>
+            </div>
+            <TaskViewCard
+              issues={issues}
+              events={data?.calendarEvents || []}
+              isStudent={isStudent}
+              onToggleIssue={handleToggleIssue}
+            />
+          </div>
+        </section>
       </section>
     </SurgeShell>
   )

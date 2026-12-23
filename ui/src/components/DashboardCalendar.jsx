@@ -151,7 +151,7 @@ export default function DashboardCalendar({ events = [], projects = [], issues =
         </div>
       </div>
 
-      <div className="card-3d overflow-hidden rounded-2xl">
+      <div className="dashboard-prism overflow-hidden rounded-2xl">
         <div className="overflow-x-auto">
           <div className="min-w-[640px]">
             {/* Weekday headers */}

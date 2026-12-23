@@ -164,7 +164,7 @@ export default function TaskViewCard({
   const hasAnyScheduled = sections.some((s) => s.items.length > 0)
 
   return (
-    <div className="card-3d flex flex-col rounded-2xl p-5">
+    <div className="dashboard-prism flex flex-col rounded-2xl p-5">
       {/* Top summary counts */}
       <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
         <div className="flex items-baseline gap-1.5">
