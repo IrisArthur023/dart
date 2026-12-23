@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #171717;
+  --sidebar: #000000;
+  --surface: #000000;
+  --surface-raised: #000000;
+  --surface-contrast: #1e1d1c;
+  --surface-contrast-text: #F4F2EE;
+  --border: #BCBAB1;
+  --border-strong: #8B968E;
+  --text: #F4F2EE;
+  --muted: #9D9C98;
+  --accent: #446955;
+  --accent-soft: #446955;
+  --accent-soft-text: #F4F2EE;
+  --accent-text: #8B968E;
+  --focus: #446955;
+  --font-body: "Book Antiqua", Palatino, "Palatino Linotype", Georgia, serif;
+  --font-display: "Bradley Hand ITC", "Bradley Hand", "Segoe Print", cursive;
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #F4F2EE;
+  --sidebar: #F4F2EE;
+  --surface: #F4F2EE;
+  --surface-raised: #BCBAB1;
+  --surface-contrast: #1C1B19;
+  --surface-contrast-text: #F4F2EE;
+  --border: #BCBAB1;
+  --border-strong: #9D9C98;
+  --text: #171717;
+  --muted: #9D9C98;
+  --accent: #446955;
+  --accent-soft: #446955;
+  --accent-soft-text: #F4F2EE;
+  --accent-text: #446955;
+  --focus: #446955;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--border-strong) 55%, transparent) transparent;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-soft-text);
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Display headings: Bradley Hand ITC */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+}
+
+/* Flat editorial surfaces */
+.glass-header {
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 18%, transparent);
+}
+
+.window-3d {
+  background: var(--background);
+  border: 1px solid color-mix(in srgb, var(--border) 22%, transparent);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.card-3d {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--border) 20%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card-3d:hover {
+  border-color: color-mix(in srgb, var(--border-strong) 55%, transparent);
+}
+
+.btn-3d {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-soft) 85%, var(--text) 15%);
+  color: var(--accent-soft-text) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 16%, transparent);
+  transition: filter 150ms ease, transform 120ms ease, background-color 150ms ease;
+}
+
+.btn-3d:hover {
+  filter: brightness(1.08);
+}
+
+.btn-3d:active {
+  transform: translateY(1px);
+  filter: brightness(0.95);
+}
+
+.btn-glass {
+  background: var(--surface-raised);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 40%, transparent);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+}
+
+.btn-glass:hover {
+  background: color-mix(in srgb, var(--surface-raised) 86%, var(--text) 10%);
+  border-color: color-mix(in srgb, var(--border-strong) 75%, transparent);
+}
+
+.btn-glass:active {
+  transform: translateY(1px);
+}
+
+.input-recessed {
+  background: var(--sidebar);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 42%, transparent);
+  color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-recessed:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
