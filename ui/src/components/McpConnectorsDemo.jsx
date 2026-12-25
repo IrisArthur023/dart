@@ -29,6 +29,7 @@ const DEMO_SERVERS = [
     description: 'Manage your schedule and coordinate meetings effortlessly',
     icon: CalendarDays,
     iconBg: 'bg-[#1a73e8]/18 text-[#6ea8fe]',
+    logo: 'logos/google-calendar.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -40,6 +41,7 @@ const DEMO_SERVERS = [
     description: 'Read, analyze, and update your spreadsheets',
     icon: FileSpreadsheet,
     iconBg: 'bg-[#0f9d58]/18 text-[#6bd59b]',
+    logo: 'logos/google-sheets.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -51,6 +53,7 @@ const DEMO_SERVERS = [
     description: 'Connect your Outlook mail, calendar, and files to Grove',
     icon: Layers,
     iconBg: 'bg-[#0078d4]/18 text-[#66b2ff]',
+    logo: 'logos/microsoft-365.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -62,6 +65,7 @@ const DEMO_SERVERS = [
     description: 'Search, create, autofill, and export Canva designs',
     icon: Palette,
     iconBg: 'bg-[#00c4cc]/18 text-[#6ce5e8]',
+    logo: 'logos/canva.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -73,6 +77,7 @@ const DEMO_SERVERS = [
     description: 'Send messages, create canvases, and fetch Slack data',
     icon: MessageSquare,
     iconBg: 'bg-[#e01e5a]/18 text-[#f27ca3]',
+    logo: 'logos/slack.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -84,6 +89,7 @@ const DEMO_SERVERS = [
     description: 'Connect your Notion workspace to search, update, and post notes',
     icon: FileText,
     iconBg: 'bg-white/12 text-[var(--text)]',
+    logo: 'logos/notion.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -95,6 +101,7 @@ const DEMO_SERVERS = [
     description: 'Edit, comment on, and summarize your documents',
     icon: BookOpen,
     iconBg: 'bg-[#4285f4]/18 text-[#8ab4f8]',
+    logo: 'logos/google-docs.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -106,6 +113,7 @@ const DEMO_SERVERS = [
     description: 'Read, edit, and add slides to your presentations',
     icon: Presentation,
     iconBg: 'bg-[#f4b400]/18 text-[#f9d66b]',
+    logo: 'logos/google-slides.jpeg',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -117,6 +125,7 @@ const DEMO_SERVERS = [
     description: 'Manage databases, authentication, and storage',
     icon: Database,
     iconBg: 'bg-[#3ecf8e]/18 text-[#7be0b1]',
+    logo: 'logos/supabase.jpeg',
     authType: 'token',
     defaultNote: 'Demo preview — no backend server configured yet.',
   },
@@ -128,6 +137,7 @@ const DEMO_SERVERS = [
     description: 'Manage issues, projects & team workflows in Linear',
     icon: Sparkles,
     iconBg: 'bg-[#5e6ad2]/20 text-[#9aa5f5]',
+    logo: 'logos/linear.jpeg',
     authType: 'token',
     defaultNote: '',
   },
@@ -139,6 +149,7 @@ const DEMO_SERVERS = [
     description: 'Search, read and update Jira, Confluence, and Bitbucket',
     icon: Globe,
     iconBg: 'bg-[#2684ff]/18 text-[#7ab3ff]',
+    logo: 'logos/atlassian.png',
     authType: 'oauth',
     defaultNote: '',
   },
@@ -154,6 +165,28 @@ const DEMO_SERVERS = [
     defaultNote: 'Demo preview — backend transport is not wired yet.',
   },
 ]
+
+function ServerLogo({ server, sizeClass = 'h-9 w-9 rounded-lg', iconClass = 'h-[18px] w-[18px]' }) {
+  const [failed, setFailed] = useState(false)
+  const Icon = server.icon
+  if (server.logo && !failed) {
+    return (
+      <span className={`grid shrink-0 place-items-center overflow-hidden bg-white/10 ${sizeClass}`}>
+        <img
+          src={`${import.meta.env.BASE_URL}${server.logo}`}
+          alt={`${server.name} logo`}
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover"
+        />
+      </span>
+    )
+  }
+  return (
+    <span className={`grid shrink-0 place-items-center ${server.iconBg} ${sizeClass}`}>
+      <Icon className={iconClass} strokeWidth={1.9} />
+    </span>
+  )
+}
 
 function loadConnections() {
   try {
@@ -281,7 +314,6 @@ export default function McpConnectorsDemo() {
 
       <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2">
         {filtered.map((server) => {
-          const Icon = server.icon
           const conn = connections[server.id]
           const isConnected = Boolean(conn)
 
@@ -290,9 +322,9 @@ export default function McpConnectorsDemo() {
               key={server.id}
               className="group flex items-start gap-3.5 border-b border-[var(--border)]/12 py-3.5 transition hover:border-[var(--border)]/28"
             >
-              <span className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg ${server.iconBg}`}>
-                <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
-              </span>
+              <div className="mt-0.5">
+                <ServerLogo server={server} />
+              </div>
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
@@ -361,9 +393,7 @@ export default function McpConnectorsDemo() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${activeServer.iconBg}`}>
-                  <activeServer.icon className="h-5 w-5" />
-                </span>
+                <ServerLogo server={activeServer} sizeClass="h-10 w-10 rounded-xl" iconClass="h-5 w-5" />
                 <div>
                   <h3 id="mcp-modal-title" className="text-lg font-semibold text-[var(--text)]">
                     {connections[activeServer.id] ? `Manage ${activeServer.name}` : `Connect ${activeServer.name}`}

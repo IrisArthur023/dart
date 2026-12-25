@@ -50,11 +50,15 @@ class SurgeBridge(QObject):
         db.row_factory = sqlite3.Row
         return db
 
+    def _load_seeds(self) -> dict[str, Any]:
+        if not SEED_PATH.exists():
+            return {"Student": {}, "Workplace": {}}
+        return json.loads(SEED_PATH.read_text(encoding="utf-8"))
+
     def _init_db(self):
         with self._connect() as db:
             db.execute("CREATE TABLE IF NOT EXISTS workspace (name TEXT PRIMARY KEY, payload TEXT NOT NULL)")
-            seeds = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-            for name, payload in seeds.items():
+            for name, payload in self._load_seeds().items():
                 db.execute("INSERT OR IGNORE INTO workspace(name,payload) VALUES(?,?)", (name, json.dumps(payload)))
 
     def _load(self, workspace: str) -> dict[str, Any]:
@@ -62,7 +66,7 @@ class SurgeBridge(QObject):
             raise ValueError("Unknown workspace")
         with self._connect() as db:
             row = db.execute("SELECT payload FROM workspace WHERE name=?", (workspace,)).fetchone()
-        return json.loads(row["payload"])
+        return json.loads(row["payload"]) if row else {}
 
     def _save(self, workspace: str, payload: dict[str, Any]):
         if workspace not in ("Student", "Workplace"):
@@ -92,7 +96,7 @@ class SurgeBridge(QObject):
     @pyqtSlot(str)
     def resetDemo(self, request_id: str):
         def reset():
-            seeds = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+            seeds = self._load_seeds()
             with self._connect() as db:
                 for name, payload in seeds.items():
                     db.execute("INSERT INTO workspace(name,payload) VALUES(?,?) ON CONFLICT(name) DO UPDATE SET payload=excluded.payload", (name, json.dumps(payload)))

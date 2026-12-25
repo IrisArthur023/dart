@@ -1,11 +1,23 @@
 import { useCallback, useEffect, useState } from 'react'
-import { ArrowRight, CheckCircle2, Clock, FolderKanban, BookOpen, Timer, Users } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Clock, FolderKanban, BookOpen, FileText, Users } from 'lucide-react'
 import SurgeShell from '../components/SurgeShell'
 import DashboardCalendar from '../components/DashboardCalendar'
 import TaskViewCard from '../components/TaskViewCard'
+import WeatherVital from '../components/WeatherVital'
 import { getAccount, getPlanStatus } from '../api/auth'
 import { api } from '../api/endpoints'
 import { loadWorkspace } from '../api/store'
+
+function DocumentsVital() {
+  return <article className="prism-card rounded-2xl p-5">
+    <div className="flex items-center gap-2 text-[var(--accent-text)]"><FileText className="h-4 w-4"/><span className="text-[10px] font-bold uppercase tracking-[0.14em]">Documents</span></div>
+    <p className="mt-3 text-sm text-[var(--muted)]">Open your cloud files</p>
+    <div className="mt-3 grid gap-2">
+      <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noreferrer" className="btn-glass flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold no-underline"><img src={`${import.meta.env.BASE_URL}logos/google-drive.jpeg`} alt="Google Drive" className="h-5 w-5 shrink-0 rounded object-cover"/>Google Drive<ArrowRight className="ml-auto h-3.5 w-3.5"/></a>
+      <a href="https://onedrive.live.com/" target="_blank" rel="noreferrer" className="btn-glass flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold no-underline"><img src={`${import.meta.env.BASE_URL}logos/onedrive.jpeg`} alt="OneDrive" className="h-5 w-5 shrink-0 rounded object-cover"/>OneDrive<ArrowRight className="ml-auto h-3.5 w-3.5"/></a>
+    </div>
+  </article>
+}
 
 export default function DashboardPage({ route }) {
   const account = getAccount()
@@ -154,12 +166,16 @@ export default function DashboardPage({ route }) {
           </div>
         </div>
 
-        <DashboardCalendar
-          events={data?.calendarEvents || []}
-          projects={projects}
-          issues={issues}
-        />
+        <section aria-labelledby="dashboard-vitals-title" className="space-y-4">
+          <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-text)]">Daily essentials</p><h2 id="dashboard-vitals-title" className="mt-1 text-xl font-semibold text-[var(--text)]">Vitals</h2></div>
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,1.8fr)_minmax(260px,0.7fr)]">
+            <div className="prism-card rounded-2xl p-3 sm:p-4"><DashboardCalendar events={data?.calendarEvents || []} projects={projects} issues={issues} /></div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1"><WeatherVital/><DocumentsVital/></div>
+          </div>
+        </section>
 
+        <section aria-labelledby="dashboard-work-title" className="space-y-4">
+        <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-text)]">Workspace activity</p><h2 id="dashboard-work-title" className="mt-1 text-xl font-semibold text-[var(--text)]">Work overview</h2></div>
         <div className="grid gap-5 lg:grid-cols-3">
           <div className="card-3d rounded-2xl p-5 lg:col-span-2">
             <div className="flex items-center justify-between">
@@ -204,6 +220,7 @@ export default function DashboardPage({ route }) {
             onToggleIssue={handleToggleIssue}
           />
         </div>
+        </section>
       </section>
     </SurgeShell>
   )
